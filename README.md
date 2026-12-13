@@ -35,6 +35,18 @@ dataset from the MentorMind URL automatically; set `DATA_PATH` to use a local co
 5. **Interpretation** — permutation importance, logistic-regression coefficients, decision-threshold trade-off and
    High / Medium / Low purchase-likelihood customer segments.
 
+## Results (held-out test set, 2,582 unique customers)
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---|---|---|---|---|
+| **Gradient Boosting (tuned)** | **0.797** | **0.881** | 0.584 | **0.703** | **0.904** |
+| Random Forest (tuned) | 0.745 | 0.723 | 0.615 | 0.665 | 0.869 |
+| Decision Tree | 0.753 | 0.879 | 0.461 | 0.605 | 0.774 |
+| Logistic Regression | 0.616 | 0.528 | 0.622 | 0.571 | 0.669 |
+| Dummy (majority) | 0.589 | 0.000 | 0.000 | 0.000 | 0.500 |
+
+Top features by permutation importance: AnnualIncome (0.26), Age (0.16), IncomePerMember (0.09), FamilyMembers (0.07).
+
 ## How to run
 
 ```bash
